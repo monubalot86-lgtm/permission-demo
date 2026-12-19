@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Permission Demo</title>
+
+    <style>
+        body {
+            background: #101827;
+            color: white;
+            font-family: Arial;
+            text-align: center;
+            padding: 40px 15px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 8px;
+        }
+
+        video {
+            width: 100%;
+            margin-top: 20px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Camera Permission Demo</h1>
+
+        <p>
+            यह एक Ethical Hacking Learning Project है।
+        </p>
+
+        <p>Camera शुरू करने के लिए अपनी अनुमति दें।</p>
+
+        <button onclick="startCamera()">
+            Allow Camera
+        </button>
+
+        <button onclick="stopCamera()">
+            Stop Camera
+        </button>
+
+        <p id="status">Camera बंद है।</p>
+
+        <video id="camera" autoplay playsinline></video>
+
+    </div>
+
+    <script>
+
+        let stream = null;
+
+        async function startCamera() {
+
+            try {
+
+                stream = await navigator.mediaDevices.getUserMedia({
+                    video: true,
+                    audio: false
+                });
+
+                document.getElementById("camera").srcObject = stream;
+
+                document.getElementById("status").innerText =
+                    "Camera Permission Granted!";
+
+            } catch (error) {
+
+                document.getElementById("status").innerText =
+                    "Camera Permission नहीं मिली।";
+
+            }
+
+        }
+
+        function stopCamera() {
+
+            if (stream) {
+
+                stream.getTracks().forEach(track => track.stop());
+
+                stream = null;
+
+                document.getElementById("camera").srcObject = null;
+
+                document.getElementById("status").innerText =
+                    "Camera बंद कर दिया गया।";
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
+python -m http.server 8000
+
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cyber Security | Permission Demo</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: #080f1e;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 550px;
+            background: #142238;
+            padding: 30px;
+            border: 1px solid #263c59;
+            border-radius: 18px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #38bdf8;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            color: #b7c5d8;
+            line-height: 1.6;
+        }
+
+        .notice {
+            background: #1e334d;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        button {
+            padding: 13px 20px;
+            margin: 8px;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            background: #0878e8;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #075bb0;
+        }
+
+        .stop {
+            background: #dc3545;
+        }
+
+        video {
+            display: none;
+            width: 100%;
+            margin-top: 20px;
+            border-radius: 12px;
+            background: black;
+        }
+
+        #status {
+            color: #38bdf8;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>CYBER SECURITY</h1>
+
+        <p class="subtitle">
+            Camera Permission Demonstration
+        </p>
+
+        <div class="notice">
+            यह एक Educational Project है।
+            कैमरा केवल आपकी स्पष्ट अनुमति से चालू होगा।
+            कोई वीडियो रिकॉर्ड या अपलोड नहीं किया जाएगा।
+        </div>
+
+        <button onclick="startCamera()">
+            Allow Camera
+        </button>
+
+        <button class="stop" onclick="stopCamera()">
+            Stop Camera
+        </button>
+
+        <p id="status">
+            Camera अभी बंद है।
+        </p>
+
+        <video id="camera" autoplay playsinline></video>
+
+    </div>
+
+    <script>
+
+        let cameraStream = null;
+
+        async function startCamera() {
+
+            const status = document.getElementById("status");
+            const video = document.getElementById("camera");
+
+            if (!navigator.mediaDevices ||
+                !navigator.mediaDevices.getUserMedia) {
+
+                status.innerText =
+                    "इस ब्राउज़र में Camera API उपलब्ध नहीं है।";
+
+                return;
+            }
+
+            try {
+
+                cameraStream =
+                    await navigator.mediaDevices.getUserMedia({
+                        video: true,
+                        audio: false
+                    });
+
+                video.srcObject = cameraStream;
+                video.style.display = "block";
+
+                status.innerText =
+                    "Camera Permission Granted!";
+
+            } catch (error) {
+
+                status.innerText =
+                    "Camera Permission नहीं मिली।";
+
+                console.log(error);
+
+            }
+
+        }
+
+        function stopCamera() {
+
+            if (cameraStream) {
+
+                cameraStream.getTracks().forEach(function(track) {
+                    track.stop();
+                });
+
+                cameraStream = null;
+
+                document.getElementById("camera").srcObject = null;
+
+                document.getElementById("camera").style.display = "none";
+
+                document.getElementById("status").innerText =
+                    "Camera सफलतापूर्वक बंद कर दिया गया।";
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
